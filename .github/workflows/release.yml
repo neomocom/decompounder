@@ -23,6 +23,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          # Maven Central rate-limits the shared runners (429) when everything is downloaded each time
+          cache: gradle
       - name: Prepare git
         run: git config --global user.name "Release Pipeline"
       - name: Build and test
