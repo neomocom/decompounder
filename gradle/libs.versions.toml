@@ -17,5 +17,6 @@ slf4j-api = { group = "org.slf4j", name = "slf4j-api", version.ref = "slf4j" }
 slf4j-jdk14 = { group = "org.slf4j", name = "slf4j-jdk14", version.ref = "slf4j" }
 
 [plugins]
+axion-release = { id = "pl.allegro.tech.build.axion-release", version = "1.21.4" }
 gcpublish = { id = "com.google.cloud.artifactregistry.gradle-plugin", version = "2.2.0" }
 versions = { id = "com.github.ben-manes.versions", version = "0.50.0" }
