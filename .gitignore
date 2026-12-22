@@ -27,3 +27,7 @@ hs_err_pid*
 build/
 out/
 
+
+# Written to the checkout by google-github-actions/auth. axion-release refuses to release
+# with untracked files around, and the credentials must never be committed.
+gha-creds-*.json
