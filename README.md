@@ -167,11 +167,21 @@ Requires a JDK 17 toolchain; the Gradle wrapper is included.
 ```sh
 ./gradlew test       # run the test suite
 ./gradlew build      # build the jar
-./gradlew publish    # publish to the Maven repository configured in build.gradle
 ```
 
 Dependency versions are managed in [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
-Only publishing needs credentials for `europe-maven.pkg.dev/contentsurfacingservice/public`.
+Every push and pull request is built and tested by the
+[`build`](.github/workflows/build.yml) workflow.
+
+### Releasing
+
+Run the [`Release`](.github/workflows/release.yml) workflow manually on `master`, for example with
+`gh workflow run release.yml` (add `-f version=1.3.0` to choose the version; the default is the next
+patch version). It tags the commit, publishes the jar to
+`europe-maven.pkg.dev/contentsurfacingservice/public` and creates a GitHub release.
+
+The version is derived from the git tags by
+[axion-release](https://axion-release-plugin.readthedocs.io/); there is no version number to edit.
 
 [`DecompounderMain`](src/test/java/com/neomo/decompounder/DecompounderMain.java) is an
 `@Ignore`d test that prints the splits of a given input against the full German

@@ -1,3 +1,5 @@
+rootProject.name = "decompounder"
+
 pluginManagement {
     repositories {
         gradlePluginPortal()
