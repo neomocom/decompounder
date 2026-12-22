@@ -170,9 +170,8 @@ Requires a JDK 17 toolchain; the Gradle wrapper is included.
 ./gradlew publish    # publish to the Maven repository configured in build.gradle
 ```
 
-The build resolves its version catalog from a private Artifact Registry, so publishing —
-and a clean first build — need credentials for
-`europe-maven.pkg.dev/contentsurfacingservice/public`.
+Dependency versions are managed in [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
+Only publishing needs credentials for `europe-maven.pkg.dev/contentsurfacingservice/public`.
 
 [`DecompounderMain`](src/test/java/com/neomo/decompounder/DecompounderMain.java) is an
 `@Ignore`d test that prints the splits of a given input against the full German
